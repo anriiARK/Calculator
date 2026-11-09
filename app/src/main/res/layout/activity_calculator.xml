@@ -1,140 +1,280 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
 
     <TextView
+        android:id="@+id/txt"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="3"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/txtResult"
+        style="@style/TextStyle"
+        >
     </TextView>
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/txtResult"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1.5"
+        app:layout_constraintTop_toBottomOf="@id/txt"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/btnClear"
+        style="@style/TextStyle"
+        >
+    </TextView>
 
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/strSeven"
-            android:id="@+id/btnSeven">
-        </Button>
+    <Button
+        android:id="@+id/btnClear"
+        android:text="@string/strClear"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/txtResult"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/btnSeven"
+        app:layout_constraintEnd_toStartOf="@id/btnBrackets">
+    </Button>
 
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/strEight"
-            android:id="@+id/btnEight">
-        </Button>
+    <Button
+        android:id="@+id/btnBrackets"
+        android:text="@string/strBrackets"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/txtResult"
+        app:layout_constraintStart_toEndOf="@id/btnClear"
+        app:layout_constraintBottom_toTopOf="@+id/btnEight"
+        app:layout_constraintEnd_toStartOf="@id/btnPercent">
+    </Button>
 
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/strNine"
-            android:id="@+id/btnNine">
-        </Button>
+    <Button
+        android:id="@+id/btnPercent"
+        android:text="@string/strPercent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/txtResult"
+        app:layout_constraintStart_toEndOf="@id/btnBrackets"
+        app:layout_constraintBottom_toTopOf="@+id/btnNine"
+        app:layout_constraintEnd_toStartOf="@id/btnDiv">
+    </Button>
 
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/strAdd"
-            android:id="@+id/btnAdd">
-        </Button>
-
-    </LinearLayout>
-
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/strFour"
-            android:id="@+id/btnFour">
-        </Button>
-
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/strFive"
-            android:id="@+id/btnFive">
-        </Button>
-
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/strSix"
-            android:id="@+id/btnSix">
-        </Button>
-
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/strSub"
-            android:id="@+id/btnSub">
-        </Button>
-
-    </LinearLayout>
+    <Button
+        android:id="@+id/btnDiv"
+        android:text="@string/strDiv"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/txtResult"
+        app:layout_constraintStart_toEndOf="@id/btnPercent"
+        app:layout_constraintBottom_toTopOf="@id/btnAdd"
+        app:layout_constraintEnd_toEndOf="parent">
+    </Button>
 
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+    <Button
+        android:id="@+id/btnSeven"
+        android:text="@string/strSeven"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnClear"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/btnFour"
+        app:layout_constraintEnd_toStartOf="@id/btnEight">
+    </Button>
 
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/strOne"
-            android:id="@+id/btnOne">
-        </Button>
+    <Button
+        android:id="@+id/btnEight"
+        android:text="@string/strEight"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnBrackets"
+        app:layout_constraintStart_toEndOf="@id/btnSeven"
+        app:layout_constraintBottom_toTopOf="@+id/btnFive"
+        app:layout_constraintEnd_toStartOf="@id/btnNine">
+    </Button>
 
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/strTwo"
-            android:id="@+id/btnTwo">
-        </Button>
+    <Button
+        android:id="@+id/btnNine"
+        android:text="@string/strNine"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnPercent"
+        app:layout_constraintStart_toEndOf="@id/btnEight"
+        app:layout_constraintBottom_toTopOf="@+id/btnSix"
+        app:layout_constraintEnd_toStartOf="@id/btnAdd">
+    </Button>
 
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/strThree"
-            android:id="@+id/btnThree">
-        </Button>
+    <Button
+        android:id="@+id/btnAdd"
+        android:text="@string/strAdd"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnDiv"
+        app:layout_constraintStart_toEndOf="@id/btnNine"
+        app:layout_constraintBottom_toTopOf="@id/btnSub"
+        app:layout_constraintEnd_toEndOf="parent">
+    </Button>
 
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/strMulti"
-            android:id="@+id/btnMulti">
-        </Button>
+    <Button
+        android:id="@+id/btnFour"
+        android:text="@string/strFour"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnSeven"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/btnOne"
+        app:layout_constraintEnd_toStartOf="@id/btnFive">
+    </Button>
 
-    </LinearLayout>
+    <Button
+        android:id="@+id/btnFive"
+        android:text="@string/strFive"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnEight"
+        app:layout_constraintStart_toEndOf="@id/btnFour"
+        app:layout_constraintBottom_toTopOf="@+id/btnTwo"
+        app:layout_constraintEnd_toStartOf="@id/btnSix">
+    </Button>
+
+    <Button
+        android:id="@+id/btnSix"
+        android:text="@string/strSix"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnNine"
+        app:layout_constraintStart_toEndOf="@id/btnFive"
+        app:layout_constraintBottom_toTopOf="@+id/btnThree"
+        app:layout_constraintEnd_toStartOf="@id/btnSub">
+    </Button>
+
+    <Button
+        android:id="@+id/btnSub"
+        android:text="@string/strSub"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnAdd"
+        app:layout_constraintStart_toEndOf="@id/btnSix"
+        app:layout_constraintBottom_toTopOf="@id/btnMulti"
+        app:layout_constraintEnd_toEndOf="parent">
+    </Button>
 
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/btnZero"
-            android:layout_width="264dp"
-            android:layout_height="wrap_content"
-            android:text="@string/strZero" />
+    <Button
+        android:id="@+id/btnOne"
+        android:text="@string/strOne"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnFour"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/btnZero"
+        app:layout_constraintEnd_toStartOf="@id/btnTwo">
+    </Button>
 
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/strEquals"
-            android:id="@+id/btnEquals">
-        </Button>
+    <Button
+        android:id="@+id/btnTwo"
+        android:text="@string/strTwo"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnFive"
+        app:layout_constraintStart_toEndOf="@id/btnOne"
+        app:layout_constraintBottom_toTopOf="@+id/btnComma"
+        app:layout_constraintEnd_toStartOf="@id/btnThree">
+    </Button>
 
-    </LinearLayout>
+    <Button
+        android:id="@+id/btnThree"
+        android:text="@string/strThree"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnSix"
+        app:layout_constraintStart_toEndOf="@id/btnTwo"
+        app:layout_constraintBottom_toTopOf="@+id/btnErase"
+        app:layout_constraintEnd_toStartOf="@id/btnMulti">
+    </Button>
 
-</LinearLayout>
+    <Button
+        android:id="@+id/btnMulti"
+        android:text="@string/strMulti"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnSub"
+        app:layout_constraintStart_toEndOf="@id/btnThree"
+        app:layout_constraintBottom_toTopOf="@id/btnEquals"
+        app:layout_constraintEnd_toEndOf="parent">
+    </Button>
+
+
+    <Button
+        android:id="@+id/btnZero"
+        android:text="@string/strZero"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnOne"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnComma">
+    </Button>
+
+
+    <Button
+        android:id="@+id/btnComma"
+        android:text="@string/strComma"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnTwo"
+        app:layout_constraintStart_toEndOf="@id/btnZero"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnErase">
+    </Button>
+
+
+    <Button
+        android:id="@+id/btnErase"
+        android:text="@string/strErase"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnThree"
+        app:layout_constraintStart_toEndOf="@id/btnComma"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnEquals">
+    </Button>
+
+    <Button
+        android:id="@+id/btnEquals"
+        android:text="@string/strEquals"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/btnMulti"
+        app:layout_constraintStart_toEndOf="@id/btnErase"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+    </Button>
+</androidx.constraintlayout.widget.ConstraintLayout>

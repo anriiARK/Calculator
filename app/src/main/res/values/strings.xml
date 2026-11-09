@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">Calculator</string>
+
     <string name="strZero">0</string>
     <string name="strOne">1</string>
     <string name="strTwo">2</string>
@@ -10,8 +11,17 @@
     <string name="strSeven">7</string>
     <string name="strEight">8</string>
     <string name="strNine">9</string>
+    <string name="strComma">,</string>
+
     <string name="strEquals">=</string>
     <string name="strAdd">+</string>
     <string name="strSub">-</string>
     <string name="strMulti">*</string>
+    <string name="strDiv">/</string>
+    <string name="strPercent">%</string>
+
+    <string name="strClear">AC</string>
+    <string name="strErase">C</string>
+    <string name="strBrackets">()</string>
+
 </resources>

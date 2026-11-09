@@ -6,4 +6,25 @@
     </style>
 
     <style name="Theme.Calculator" parent="Base.Theme.Calculator" />
+
+    <style name="NumberButtons">
+        <item name="android:backgroundTint">@color/gray</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textSize">42sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:fontFamily">@font/googlesansvariablefont</item>
+    </style>
+
+    <style name="TextStyle">
+        <item name="android:gravity">end|bottom</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:inputType">textNoSuggestions</item>
+        <item name="singleLine">true</item>
+        <item name="android:scrollHorizontally">true</item>
+        <item name="android:requiresFadingEdge">horizontal</item>
+        <item name="android:fadingEdgeLength">20dp</item>
+        <item name="android:selectable">true</item>
+    </style>
+
 </resources>
