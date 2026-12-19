@@ -1,10 +1,50 @@
 package com.example.calculator.helpers;
 
+import java.util.Deque;
+import java.util.List;
+import java.util.ListIterator;
+
 public class LongMath {
 
     private LongMath() {}
 
-    private static int comp(String a, String b)
+    public static String CalculateLongEquation(String Equation)
+    {
+        StringBuilder equation = new StringBuilder(Equation);
+        List<String> RPN = ReversePolishNotation.getRPN(equation);
+
+        int idx = 0;
+        while(RPN.size() > 1)
+        {
+            String cur = RPN.get(idx);
+            if (cur.equals("+") ||
+                cur.equals("-") ||
+                cur.equals("*") ||
+                cur.equals("/"))
+            {
+                String a = RPN.get(idx - 2);
+                String b = RPN.get(idx - 1);
+
+
+                RPN.set(idx, switch (cur)
+                {
+                    case "+" -> LongMath.Addition(a, b);
+                    case "-" -> LongMath.Substraction(a, b);
+                    case "*" -> LongMath.Multiply(a, b);
+                    case "/" -> LongMath.Division(a, b);
+                    default -> "";
+                });
+                RPN.remove(idx - 1);
+                RPN.remove(idx - 2);
+                idx -= 2;
+            }
+            idx++;
+        }
+
+        return RPN.get(0);
+    }
+
+    public static int comp(String a, String b)
     {
         if (a.length() > b.length())
             return 1;
@@ -27,6 +67,12 @@ public class LongMath {
     public static String Addition(String a, String b)
     {
         StringBuilder ans = new StringBuilder();
+
+        if (a.charAt(0) == '-')
+            return LongMath.Substraction(b, a.substring(1));
+        if (b.charAt(0) == '-')
+            return LongMath.Substraction(a, b.substring(1));
+
 
         if (comp(a, b) == -1) {
             String c = a;
@@ -76,6 +122,17 @@ public class LongMath {
     public static String Substraction(String a, String b)
     {
         StringBuilder ans = new StringBuilder();
+
+        if (a.charAt(0) == '-')
+        {
+            String tmp = LongMath.Addition(a.substring(1), b);
+            if (tmp.charAt(0) == '-')
+                return tmp.substring(1);
+            else
+                return "-" + tmp;
+        }
+        else if (b.charAt(0) == '-')
+            return LongMath.Addition(a, b.substring(1));
 
         Boolean minus = false;
         if (comp(a, b) == -1) {
@@ -129,9 +186,12 @@ public class LongMath {
         while(ans.length() > 1 && ans.charAt(0) == '0')
             ans.deleteCharAt(0);
 
-        if (minus)
-            ans.insert(0, '-');
-
+        if (minus) {
+            if (ans.charAt(0) == '-')
+                ans.deleteCharAt(0);
+            else
+                ans.insert(0, '-');
+        }
         return ans.toString();
     }
 
@@ -146,20 +206,9 @@ public class LongMath {
         {
             for(int j = m - 1; j >= 0; j--)
             {
-
-                /*
-                    919
-                    99
-                     81
-
-                    123
-                    456
-                000000
-                 */
-
                 int tmp = (a.charAt(i) - '0') * (b.charAt(j) - '0') + (ans.charAt(i + j + 1) - '0');
                 ans.setCharAt(i + j + 1, (char)(tmp % 10 + '0'));
-                ans.setCharAt(i + j, (char)(ans.charAt(i + j) + (char)(tmp / 10 + '0')));
+                ans.setCharAt(i + j, (char)(tmp / 10 + '0'));
             }
         }
 
@@ -168,11 +217,10 @@ public class LongMath {
 
     public static String Division(String a, String b)
     {
-        String ans = "";
+        String ans = "gayofartuliaaahhhhhhhh";
 
         return ans;
     }
-
     public static String Percent(String a)
     {
         String ans = "";

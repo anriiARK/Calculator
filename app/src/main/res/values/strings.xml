@@ -22,6 +22,6 @@
 
     <string name="strClear">AC</string>
     <string name="strErase">C</string>
-    <string name="strBrackets">()</string>
+    <string name="strBrackets">( )</string>
 
 </resources>

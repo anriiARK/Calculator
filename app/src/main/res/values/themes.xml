@@ -18,13 +18,23 @@
 
     <style name="TextStyle">
         <item name="android:gravity">end|bottom</item>
-        <item name="android:textSize">32sp</item>
+        <item name="android:textSize">64sp</item>
         <item name="android:inputType">textNoSuggestions</item>
         <item name="singleLine">true</item>
         <item name="android:scrollHorizontally">true</item>
         <item name="android:requiresFadingEdge">horizontal</item>
         <item name="android:fadingEdgeLength">20dp</item>
         <item name="android:selectable">true</item>
+        <item name="android:fontFamily">@font/googlesansvariablefont</item>
+    </style>
+
+    <style name="HistoryTextStyle">
+        <item name="android:textSize">16sp</item>
+        <item name="android:inputType">textNoSuggestions</item>
+        <item name="singleLine">true</item>
+        <item name="android:scrollHorizontally">true</item>
+        <item name="android:requiresFadingEdge">horizontal</item>
+        <item name="android:fadingEdgeLength">20dp</item>
     </style>
 
 </resources>

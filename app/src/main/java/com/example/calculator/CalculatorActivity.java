@@ -1,30 +1,33 @@
 package com.example.calculator;
 
+import android.content.ContentValues;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.Toolbar;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.calculator.helpers.EquationModel;
+import com.example.calculator.helpers.HistoryListViewAdapter;
 import com.example.calculator.helpers.LongMath;
+import com.example.calculator.helpers.SQLiteConnection;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
-import java.util.Stack;
-import java.util.TreeSet;
+import java.util.List;
 
 public class CalculatorActivity extends AppCompatActivity {
 
     private Deque<Boolean> wiladi;
     private StringBuilder NotFormattedString;
     private char ThinSpace;
+    private boolean calculated = false;
 
     Button btnZero, btnOne, btnTwo, btnThree, btnFour;
     Button btnFive, btnSix, btnSeven, btnEight, btnNine;
@@ -32,12 +35,22 @@ public class CalculatorActivity extends AppCompatActivity {
     Button btnComma, btnPercent, btnBrackets, btnClear, btnErase;
 
     TextView txt, txtResult;
+    ListView historyList;
+
+    SQLiteConnection dbConnection;
 
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_calculator);
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.calculator), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
 
         wiladi = new ArrayDeque<>();
         wiladi.push(false);
@@ -47,14 +60,14 @@ public class CalculatorActivity extends AppCompatActivity {
 
         String s;
         int k;
-        s = LongMath.Addition("1", "2");
-        android.util.Log.d("test", "The answer is: " + NotFormattedString);
-        s = LongMath.Substraction("2", "100");
-        android.util.Log.d("test", "The answer is: " + NotFormattedString);
-        k = indexCorrection("32"+'\u2009'+"445"+'\u2009'+"129", 4);
+        s = LongMath.Addition("1", "-2");
+        android.util.Log.d("test", "The answer is: " + s);
+        s = LongMath.Multiply("3", "4");
+        android.util.Log.d("test", "The answer is: " + s);
+/*        k = indexCorrection("32"+'\u2009'+"445"+'\u2009'+"129", 4);
         android.util.Log.d("test", "The answer is: " + k);
         k = indexCorrection("32"+'\u2009'+"445"+'\u2009'+"129", 4);
-        android.util.Log.d("test", "The answer is: " + k);
+        android.util.Log.d("test", "The answer is: " + k);*/
 
 
         btnZero  = findViewById(R.id.btnZero);
@@ -79,6 +92,12 @@ public class CalculatorActivity extends AppCompatActivity {
         btnBrackets = findViewById(R.id.btnBrackets);
         btnClear    = findViewById(R.id.btnClear);
         btnErase    = findViewById(R.id.btnErase);
+
+        historyList = findViewById(R.id.historyList);
+        dbConnection = new SQLiteConnection(this);
+        List<EquationModel> equationList = dbConnection.getAllEquationsList();
+        HistoryListViewAdapter adapter = new HistoryListViewAdapter(this, equationList);
+        historyList.setAdapter(adapter);
 
         txt = findViewById(R.id.txt);
         txtResult = findViewById(R.id.txtResult);
@@ -105,74 +124,31 @@ public class CalculatorActivity extends AppCompatActivity {
         btnClear.setOnClickListener(this::writeOther);
         btnErase.setOnClickListener(this::writeOther);
 
-        btnEquals.setOnClickListener(v -> {
 
+
+        btnEquals.setOnClickListener(v -> {
+            if (NotFormattedString.length() == 0)
+                return;
+
+            long id = dbConnection.insert(txt.getText().toString(), txtResult.getText().toString());
+            equationList.add(new EquationModel((int) id, txt.getText().toString(), txtResult.getText().toString()));
+            adapter.notifyDataSetChanged();
+
+            txt.setText(FormatString(LongMath.CalculateLongEquation(NotFormattedString.toString())));
+            txtResult.setText("");
+
+            calculated = true;
+            android.util.Log.d("equation", NotFormattedString.toString());
         });
     }
-/*
-    private void write(View v)
-    {
-        int last_idx = NotFormattedString.length() - 1;
-        char last_char = '`';
-        if (last_idx >= 0)
-            last_char = NotFormattedString.charAt(last_idx);
-
-        if (v.getId() == R.id.btnClear)
-        {
-            NotFormattedString.setLength(0);
-        }
-        else if (v.getId() == R.id.btnErase)
-        {
-            if (last_idx >= 0) {
-                if (last_char == ',') {
-                    wiladi.pop();
-                    wiladi.push(false);
-                }
-                NotFormattedString.deleteCharAt(NotFormattedString.length() - 1);
-            }
-        }
-        else if (v.getId() == R.id.btnComma)
-        {
-            if (wiladi.peek())
-                return;
-            wiladi.pop();
-            wiladi.push(true);
-        }
-        else if (moqmedebebi.contains(v.getId()))
-        {
-            if (NotFormattedString.length() == 0 && v.getId() != R.id.btnSub)
-                return;
-
-            if (Character.isDigit(last_char))
-                wiladi.push(false);
-            else if (last_char == '(' && v.getId() != R.id.btnSub)
-                return;
-            else if (last_idx == 0 && last_char == '-')
-                return;
-            else if (last_char != '%' && last_char != ')')
-                NotFormattedString.deleteCharAt(last_idx);
-        }
-        else if (!wiladi.peek())
-        {
-            int cnt = 0;
-            for (int i = NotFormattedString.length() - 1; i >= Math.max(0, NotFormattedString.length() - 3); i--)
-            {
-                char tmp = NotFormattedString.charAt(i);
-                if (Character.isDigit(tmp))
-                    cnt++;
-            }
-
-            if (cnt == 3)
-                NotFormattedString.append(' ');
-        }
-
-        Button btnCurrent = (Button) v;
-        String btnCurrentText = btnCurrent.getText().toString();
-    }
-*/
 
     private void writeNumbers(View v)
     {
+        if (calculated) {
+            NotFormattedString.setLength(0);
+            calculated = false;
+        }
+
         int SelectionStart = txt.getSelectionStart();
         int SelectionEnd = txt.getSelectionEnd();
 
@@ -181,45 +157,67 @@ public class CalculatorActivity extends AppCompatActivity {
         String number = btnCur.getText().toString();
 
         NotFormattedString.append(number);
-        txt.setText(FormatStringBuilder(NotFormattedString));
+        txt.setText(FormatString(NotFormattedString.toString()));
+        txtResult.setText(FormatString(LongMath.CalculateLongEquation(NotFormattedString.toString())));
+        android.util.Log.d("equation", NotFormattedString.toString());
     }
+
     private  void writeOperators(View v)
     {
+        if (calculated) {
+            NotFormattedString = new StringBuilder(txt.getText().toString());
+        }
+        calculated = false;
         int last_idx = NotFormattedString.length() - 1;
         char last_char = '`';
-        if (last_idx >= 0)
+        if (last_idx >= 0) {
             last_char = NotFormattedString.charAt(last_idx);
+        }
 
-        if (last_idx == -1 && v.getId() != R.id.btnSub)
+        if (last_idx == -1 && v.getId() != R.id.btnSub) {
             return;
+        }
 
-        if (Character.isDigit(last_char))
+        if (Character.isDigit(last_char)) {
             wiladi.push(false);
-        else if (last_char == '(' && v.getId() != R.id.btnSub)
+        }
+        else if (last_char == '(' && v.getId() != R.id.btnSub) {
             return;
-        else if (last_idx == 0 && last_char == '-')
+        }
+        else if (last_idx == 0 && last_char == '-') {
             return;
-        else if (last_idx != -1 && last_char != '%' && last_char != ')')
+        }
+        else if (last_idx != -1 && last_char != '%' && last_char != ')') {
             NotFormattedString.deleteCharAt(last_idx);
+        }
 
         Button btnCur = (Button) v;
         String operand = btnCur.getText().toString();
 
         NotFormattedString.append(operand);
-        txt.setText(FormatStringBuilder(NotFormattedString));
+        txt.setText(FormatString(NotFormattedString.toString()));
+        android.util.Log.d("equation", NotFormattedString.toString());
     }
+
     private void writeOther(View v)
     {
-        if (v.getId() == R.id.btnClear)
-            NotFormattedString.setLength(0);
-        else if (v.getId() == R.id.btnErase)
-            NotFormattedString.deleteCharAt(NotFormattedString.length() - 1);
+        calculated = false;
 
-        txt.setText(FormatStringBuilder(NotFormattedString));
+        if (NotFormattedString.length() == 0) {
+            return;
+        }
+
+        if (v.getId() == R.id.btnClear) {
+            NotFormattedString.setLength(0);
+        }
+        else if (v.getId() == R.id.btnErase) {
+            NotFormattedString.deleteCharAt(NotFormattedString.length() - 1);
+        }
+
+        txt.setText(FormatString(NotFormattedString.toString()));
+        android.util.Log.d("equation", NotFormattedString.toString());
     }
- // 32 445 129 321 493
- // 0123456789
- // 01 234 567
+
     private int indexCorrection(String str, int idx)
     {
         int realIdx = 0;
@@ -229,10 +227,10 @@ public class CalculatorActivity extends AppCompatActivity {
 
         return realIdx;
     }
-    // 0123456
-    private String FormatStringBuilder(StringBuilder original)
+
+    private String FormatString(String original)
     {
-        StringBuilder sb = new StringBuilder(original.toString());
+        StringBuilder sb = new StringBuilder(original);
         int cnt = 0;
         for (int i = sb.length() - 1; i > 0; i--)
         {
@@ -242,11 +240,10 @@ public class CalculatorActivity extends AppCompatActivity {
                 cnt = 0;
                 continue;
             }
-            if (cnt % 3 == 0)
+            if (cnt % 3 == 0 && Character.isDigit(sb.charAt(i - 1)))
                 sb.insert(i, ThinSpace);
         }
 
         return sb.toString();
     }
-
 }
