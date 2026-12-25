@@ -22,12 +22,18 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.List;
 
+// გასასწორებლების სია - მთავარი
+// 1. არასწორი გამოსახულების დროს ურევს
+// 2. სანამ ერთი რიცხვია აკრეფილი პირდაპირ პასუხს არუნდა აჩვენებდეს.
+// 3. 0-ით თუ იწყება რიცხვებში ხანდახან პასუხში წინ ნულებს უწერს.
+
 public class CalculatorActivity extends AppCompatActivity {
 
     private Deque<Boolean> wiladi;
     private StringBuilder NotFormattedString;
     private char ThinSpace;
     private boolean calculated = false;
+    private int cnt = 0;
 
     Button btnZero, btnOne, btnTwo, btnThree, btnFour;
     Button btnFive, btnSix, btnSeven, btnEight, btnNine;
@@ -215,6 +221,7 @@ public class CalculatorActivity extends AppCompatActivity {
         }
 
         txt.setText(FormatString(NotFormattedString.toString()));
+        txtResult.setText(FormatString(LongMath.CalculateLongEquation(NotFormattedString.toString())));
         android.util.Log.d("equation", NotFormattedString.toString());
     }
 
